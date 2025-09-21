@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video TikTok Embed</title>
+<style>
+/* Giao diện dark + 8-bit */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    background-color: #000;
+    color: #0f0;
+    font-family: 'Press Start 2P', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+    max-width: 700px;
+}
+
+.title {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.video-wrapper {
+    margin-bottom: 20px;
+}
+
+.share-btn {
+    background-color: #0f0;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    transition: 0.3s;
+}
+
+.share-btn:hover {
+    background-color: #fff;
+    color: #000;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1 class="title">Video TikTok Demo</h1>
+    <div class="video-wrapper">
+        <!-- Nhúng video TikTok -->
+        <blockquote class="tiktok-embed" cite="https://vt.tiktok.com/ZSDmcWyno/" data-video-id="" style="max-width: 605px;min-width: 325px;">
+            <section> </section>
+        </blockquote>
+    </div>
+    <button class="share-btn" onclick="shareVideo()">Chia sẻ</button>
+</div>
+
+<!-- Script TikTok -->
+<script async src="https://www.tiktok.com/embed.js"></script>
+<script>
+function shareVideo() {
+    const url = "https://vt.tiktok.com/ZSDmcWyno/";
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(() => {
+            alert("Link video đã được sao chép!");
+        }).catch(err => alert("Không thể sao chép link: " + err));
+    } else {
+        // fallback
+        let textArea = document.createElement("textarea");
+        textArea.value = url;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-999999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+            document.execCommand('copy');
+            alert("Link video đã được sao chép!");
+        } catch (err) {
+            alert("Không thể sao chép link");
+        }
+        document.body.removeChild(textArea);
+    }
+}
+</script>
+</body>
+</html>
